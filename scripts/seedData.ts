@@ -1,6 +1,7 @@
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
-
+const dotenv = require('dotenv')
+dotenv.config()
 // Import models
 const User = require('../models/User');
 const Pharmacy = require('../models/Pharmacy');
@@ -265,7 +266,7 @@ const seedDatabase = async () => {
 };
 
 try {
-  const db = mongoose.connect('mongodb+srv://saadqad418:pharmacy@cluster0.unjjgnx.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0', {
+  const db = mongoose.connect(process.env.MONGODB_URI, {
     useNewUrlParser: true,
     useUnifiedTopology: true
   });
